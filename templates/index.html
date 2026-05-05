@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ADV-IT TETRIX</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="game-container">
+        <h1 class="game-title">ADV-IT TETRIX</h1>
+        <div class="game-layout">
+            <!-- Left Panel -->
+            <div class="side-panel left-panel">
+                <div class="info-box">
+                    <h3>SCORE</h3>
+                    <div id="score" class="info-value">0</div>
+                </div>
+                <div class="info-box">
+                    <h3>LEVEL</h3>
+                    <div id="level" class="info-value">1</div>
+                </div>
+                <div class="info-box">
+                    <h3>LINES</h3>
+                    <div id="lines" class="info-value">0</div>
+                </div>
+                <div class="info-box">
+                    <h3>NEXT</h3>
+                    <canvas id="next-piece" width="120" height="120"></canvas>
+                </div>
+                <div class="controls-info">
+                    <h3>CONTROLS</h3>
+                    <p>← → Move</p>
+                    <p>↑ Rotate</p>
+                    <p>↓ Soft Drop</p>
+                    <p>Space Hard Drop</p>
+                    <p>P Pause</p>
+                </div>
+            </div>
+
+            <!-- Game Board -->
+            <div class="game-board-wrapper">
+                <canvas id="game-board" width="300" height="600"></canvas>
+                <div id="game-overlay" class="game-overlay hidden">
+                    <div id="overlay-text">PRESS START</div>
+                    <button id="start-btn" class="game-btn">START</button>
+                </div>
+            </div>
+
+            <!-- Right Panel - Leaderboard -->
+            <div class="side-panel right-panel">
+                <div class="leaderboard">
+                    <h3>🏆 LEADER BOARD</h3>
+                    <div id="leaderboard-list">
+                        <div class="lb-loading">Loading...</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Name Input Modal -->
+    <div id="name-modal" class="modal hidden">
+        <div class="modal-content">
+            <h2>🎉 HIGH SCORE!</h2>
+            <p>Your score: <span id="final-score"></span></p>
+            <p>Enter your name:</p>
+            <input type="text" id="player-name" maxlength="20" placeholder="Your name" autofocus>
+            <button id="submit-score" class="game-btn">SUBMIT</button>
+            <button id="skip-score" class="game-btn secondary">SKIP</button>
+        </div>
+    </div>
+
+    <script src="/static/game.js"></script>
+</body>
+</html>
